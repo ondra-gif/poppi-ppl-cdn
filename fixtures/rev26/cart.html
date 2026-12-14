@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Košík</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.4 system-ui, sans-serif; color: #101830; background: #f4f6f8; }
+    main { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+    section { background: #fff; border-radius: 12px; padding: 16px; }
+    h1 { margin: 0 0 12px; font-size: 28px; }
+    button.pay { display: block; width: 100%; margin-top: 12px; background: #D86864; color: #fff; border: 0; border-radius: 24px; padding: 12px 16px; font: 600 16px system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <main>
+    <section id="summary">
+      <h1>Košík</h1>
+      <p>Kartonové inženýrství, sada nářadí</p>
+      <button class="pay" type="button" id="pokladna">Pokladna</button>
+    </section>
+  </main>
+  <script>
+    window.__POPPI_PPL_WIDGET_API_KEY = "fixture";
+    document.getElementById("pokladna").addEventListener("click", function () {
+      document.body.setAttribute("data-continued", "1");
+    });
+  </script>
+</body>
+</html>

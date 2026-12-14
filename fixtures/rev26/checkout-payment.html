@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pokladna, platba</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.4 system-ui, sans-serif; color: #101830; background: #f4f6f8; }
+    main { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+    section { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    h1, h2 { margin: 0 0 12px; }
+    h1 { font-size: 28px; }
+    #ship-summary { margin: 0; }
+    button.pay { display: block; width: 100%; background: #D86864; color: #fff; border: 0; border-radius: 24px; padding: 12px 16px; font: 600 16px system-ui, sans-serif; }
+    @media (max-width: 400px) {
+      main { padding: 16px 12px 32px; }
+      section { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Doručení</h1>
+    <section id="ship-step">
+      <h2>Způsob doručení</h2>
+      <p id="ship-summary">Box PPL / AlzaBox — 80 Kč</p>
+    </section>
+    <section>
+      <h2>Platba</h2>
+      <button class="pay" type="button" id="pay">Odeslat objednávku a zaplatit</button>
+    </section>
+  </main>
+  <script>
+    window.__POPPI_PPL_WIDGET_API_KEY = "fixture";
+    document.getElementById("pay").addEventListener("click", function () {
+      document.body.setAttribute("data-continued", "1");
+    });
+  </script>
+</body>
+</html>
