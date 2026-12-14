@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pokladna, doprava</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.4 system-ui, sans-serif; color: #101830; background: #f4f6f8; }
+    main { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+    section { background: #fff; border-radius: 12px; padding: 16px; }
+    @media (max-width: 400px) {
+      main { padding: 16px 12px 32px; }
+      section { padding: 12px; }
+      .option { font-size: 14px; }
+    }
+    h1, h2 { margin: 0 0 12px; }
+    h1 { font-size: 28px; }
+    [data-hook="DeliveryOptionsPicker__deliveryRadioGroup"] { display: flex; flex-direction: column; gap: 8px; }
+    .option { display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 8px; width: 100%; }
+    [data-hook="label-wrapper"] { flex: 1 1 auto; min-width: 0; }
+    .price { margin-left: auto; white-space: nowrap; }
+    button.pay, button.wallet { display: block; width: 100%; margin-top: 12px; border: 0; border-radius: 24px; padding: 12px 16px; font: 600 16px system-ui, sans-serif; }
+    button.pay { background: #D86864; color: #fff; }
+    button.wallet { background: #111; color: #fff; }
+  </style>
+</head>
+<body>
+  <main>
+    <section>
+      <h1>Doručení</h1>
+      <h2>Způsob doručení</h2>
+      <div data-hook="DeliveryOptionsPicker__deliveryRadioGroup">
+        <div class="option" id="box-row" data-hook="core-radio-button">
+          <input type="radio" name="ship" value="box" />
+          <div data-hook="label-wrapper" id="box-label">Box PPL / AlzaBox</div>
+          <div class="price" id="box-price">80 Kč (0 Kč od 1 149 Kč)</div>
+        </div>
+        <div class="option" id="address-row" data-hook="core-radio-button">
+          <input type="radio" name="ship" value="address" checked />
+          <div data-hook="label-wrapper" id="address-label">Adresa</div>
+          <div class="price">112 Kč</div>
+        </div>
+      </div>
+      <h2>Doručovací adresa</h2>
+      <p>Dlouhá 730/35, Praha</p>
+      <button class="wallet" type="button" aria-label="Apple Pay">Apple Pay</button>
+      <button class="pay" type="button" id="next">Pokračovat</button>
+    </section>
+  </main>
+  <script>
+    window.__POPPI_PPL_WIDGET_API_KEY = "fixture";
+    document.getElementById("next").addEventListener("click", function () {
+      document.body.setAttribute("data-continued", "1");
+    });
+  </script>
+</body>
+</html>
