@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pokladna, platba</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.4 system-ui, sans-serif; color: #101830; background: #f4f6f8; }
+    main { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+    section { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    h1, h2 { margin: 0 0 12px; }
+    h1 { font-size: 28px; }
+    [data-hook="DeliveryOptionPreview__container"] { display: flex; flex-direction: row; align-items: center; gap: 12px; width: 100%; }
+    [data-hook="DeliveryOptionPreview__deliveryOptionTitle"] { flex: 1 1 auto; min-width: 0; }
+    [data-hook="DeliveryOptionPreview__deliveryOptionPrice"] { margin-left: auto; white-space: nowrap; }
+    button.pay { display: block; width: 100%; background: #D86864; color: #fff; border: 0; border-radius: 24px; padding: 12px 16px; font: 600 16px system-ui, sans-serif; }
+    @media (max-width: 400px) {
+      main { padding: 16px 12px 32px; }
+      section { padding: 12px; }
+      [data-hook="DeliveryOptionPreview__container"] { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Doručení</h1>
+    <section data-hook="DeliveryMethodStep.root" id="ship-step">
+      <div data-hook="DeliveryMethodStepDataHook.header">
+        <div>
+          <h2>Způsob doručení</h2>
+        </div>
+      </div>
+      <div data-hook="DeliveryOptionPreview__root" id="ship-preview">
+        <div data-hook="DeliveryOptionPreview__container">
+          <div data-hook="DeliveryOptionPreview__deliveryOptionTitle" id="ship-title">Box PPL / AlzaBox — 80 Kč (0 Kč od 1 149 Kč)</div>
+          <div data-hook="DeliveryOptionPreview__deliveryOptionPrice">80 Kč</div>
+        </div>
+      </div>
+      <div data-hook="slot-placeholder-checkout:delivery-step:options:after"></div>
+      <div data-hook="DeliverySection__slotContainer"></div>
+    </section>
+    <section>
+      <h2>Platba</h2>
+      <button class="pay" type="button" id="pay">Odeslat objednávku a zaplatit</button>
+    </section>
+  </main>
+  <script>
+    window.__POPPI_PPL_WIDGET_API_KEY = "fixture";
+    if (/carrier=address/.test(location.search)) {
+      document.getElementById("ship-title").textContent = "Adresa — 112 Kč";
+      document.querySelector('[data-hook="DeliveryOptionPreview__deliveryOptionPrice"]').textContent = "112 Kč";
+    }
+    document.getElementById("pay").addEventListener("click", function () {
+      document.body.setAttribute("data-continued", "1");
+    });
+  </script>
+</body>
+</html>
