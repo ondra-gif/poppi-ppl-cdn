@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pokladna, doprava</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.4 system-ui, sans-serif; color: #101830; background: #f4f6f8; }
+    main { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+    section { background: #fff; border-radius: 12px; padding: 16px; }
+    h1, h2 { margin: 0 0 12px; }
+    h1 { font-size: 28px; }
+    label { display: block; margin: 0 0 8px; }
+    button.pay { display: block; width: 100%; margin-top: 16px; background: #D86864; color: #fff; border: 0; border-radius: 24px; padding: 12px 16px; font: 600 16px system-ui, sans-serif; }
+    button.wallet { display: block; width: 100%; margin-top: 8px; background: #111; color: #fff; border: 0; border-radius: 24px; padding: 12px 16px; font: 600 16px system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <main>
+    <section>
+      <h1>Doručení</h1>
+      <h2>Způsob doručení</h2>
+      <div data-hook="DeliveryOptionsPicker__deliveryRadioGroup">
+        <label><input type="radio" name="ship" value="box" /> Výdejní box PPL / AlzaBox</label>
+        <label><input type="radio" name="ship" value="address" checked /> Na adresu</label>
+      </div>
+      <h2>Doručovací adresa</h2>
+      <p>Dlouhá 730/35, Praha</p>
+      <button class="wallet" type="button" aria-label="Apple Pay">Apple Pay</button>
+      <button class="pay" type="button" id="next">Pokračovat</button>
+    </section>
+  </main>
+  <script>
+    window.__POPPI_PPL_WIDGET_API_KEY = "fixture";
+    try {
+      sessionStorage.setItem("poppiPplDeliveryChoice", "box");
+      sessionStorage.setItem("poppiPplChoiceApplied", "nocheckout:box");
+    } catch (e) {}
+    document.getElementById("next").addEventListener("click", function () {
+      document.body.setAttribute("data-continued", "1");
+    });
+  </script>
+  <script src="/poppi-ppl-widget-rev24.js"></script>
+</body>
+</html>

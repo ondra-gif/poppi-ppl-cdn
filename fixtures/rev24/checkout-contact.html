@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pokladna, kontakt</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.4 system-ui, sans-serif; color: #101830; background: #f4f6f8; }
+    main { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+    form { background: #fff; border-radius: 12px; padding: 16px; }
+    h1 { font-size: 28px; margin: 0 0 8px; }
+    label { display: block; margin: 12px 0 4px; }
+    input { display: block; width: 100%; max-width: 100%; padding: 10px 12px; border: 1px solid #c5d0d6; border-radius: 8px; }
+    button.pay, button.wallet { display: block; width: 100%; margin-top: 16px; border-radius: 24px; padding: 12px 16px; font: 600 16px system-ui, sans-serif; }
+    button.pay { background: #D86864; color: #fff; border: 0; }
+    button.wallet { background: #111; color: #fff; border: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <form id="contact">
+      <h1>Kontaktní údaje</h1>
+      <label for="name">Jméno</label>
+      <input id="name" name="name" autocomplete="name" />
+      <label for="email">E-mail</label>
+      <input id="email" name="email" type="email" autocomplete="email" />
+      <label for="phone">Telefon</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" />
+      <button class="wallet" type="button" aria-label="Apple Pay">Apple Pay</button>
+      <button class="pay" type="button" id="next">Pokračovat</button>
+    </form>
+  </main>
+  <script>
+    window.__POPPI_PPL_WIDGET_API_KEY = "fixture";
+    try { sessionStorage.setItem("poppiPplDeliveryChoice", "box"); } catch (e) {}
+    document.getElementById("next").addEventListener("click", function () {
+      document.body.setAttribute("data-continued", "1");
+    });
+  </script>
+  <script src="/poppi-ppl-widget-rev24.js"></script>
+</body>
+</html>
